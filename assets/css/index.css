@@ -1,0 +1,755 @@
+.hero {
+
+    padding-top: 1rem;
+
+    .hero-container {
+        display: flex; /* text on the left, image on the right */
+        flex-flow: row;
+        min-height: 100vh; /* hero takes at least the full screen height */
+
+        margin-left: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);      
+
+        .hero-info {
+            flex: 0 0 50%;               /* left half */
+            display: flex;
+            flex-flow: column nowrap; /* title, message and buttons stacked */
+            align-items: flex-start;
+            padding-top: 9rem;             /* pushes the content down */
+            padding-inline: clamp(1.5rem, 8vw, 8rem); /* fluid inner side space */
+            
+
+            .hero-info-title {
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(5rem, 4.72rem + 1.067vw, 6rem); /* fluid title size */
+                font-weight: 400;
+                line-height: 1;
+                letter-spacing: .2rem;
+                color: var(--orange);
+                margin-bottom: 1.25rem;
+                padding-left: clamp(0.25rem, -0.38rem + 2.4vw, 2.5rem);
+                
+            }
+
+            .hero-info-message {
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(2.4rem, 2.12rem + 1.067vw, 3.4rem); /* fluid message size */
+                font-weight: 300;
+                max-width: 12ch; /* forces the message to break into several lines */
+                white-space: none;
+                min-width: 31rem; /* the message never gets narrower than this */
+                line-height: 1.1;       
+                color: var(--orange);
+                margin-bottom: .75rem;
+                padding-left: clamp(0.25rem, -0.38rem + 2.4vw, 2.5rem);
+                padding-bottom: clamp(1rem, 1.28rem + -1.067vw, 0rem);
+            }
+
+            .hero-buttons {
+                display: flex; /* buttons side by side */
+                gap: 1rem;
+                margin-top: 1.5rem;
+                padding-left: clamp(0.25rem, -0.38rem + 2.4vw, 2.5rem);
+
+                font-size: clamp(1rem, 0.86rem + 0.533vw, 1.5rem); /* fluid button text size */
+
+                align-items: center;
+
+            }
+
+
+            /* scroll-down arrow */
+            .hero-down {
+                
+                align-self: center;
+                margin-top: 8rem;
+                margin-right: clamp(0.2rem, -5rem + 10.833vw, 8rem);
+                width: 2rem;
+                height: 2rem;
+                background-image: url(../img/hero-down.webp); /* arrow icon */
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center center;
+
+                transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(115%); /* zoom on hover */
+                
+                }
+                
+
+            }
+
+            @media (max-width: 880px) { /* tablets */
+                
+                .hero-info-message {
+                
+                    min-width: 0; /* removes the 31rem minimum */
+                    max-width: 31rem;   
+                }
+
+            }
+
+        }
+
+        .hero-img {
+            flex: 1 1 50%;              /* right half */
+            margin-bottom: 12rem;
+            background-image: url(../img/sex.webp); /* hero image */
+            background-size: contain; /* whole image visible, no cropping */
+            background-repeat: no-repeat;
+            background-position: left center;
+
+        }
+
+        
+        @media (max-width: 768px) { /* mobile: image goes under the text */
+            flex-flow: column;
+
+            
+
+            .hero-info {
+
+                padding-top: 3rem;
+
+                padding-left: 0;
+            
+            }
+
+            .hero-img {
+                flex: 0 0 auto;
+                width: 100%;
+                height: clamp(20rem, 50vh, 40rem);
+                background-position: center center;
+                background-size: cover; /* image fills the box, cropping if needed */
+                min-height: 43rem;
+
+
+            }
+
+            .hero-down {
+                
+                visibility: hidden; /* hides the arrow but keeps its space */
+
+            }
+        }
+
+        @media( max-width: 500px) { /* small mobile */
+
+            min-height: 0vh; /* hero only as tall as its content */
+
+
+            .hero-img {
+                display: none; /* hides the image */
+            }
+
+            .hero-down {
+                
+                display: none; /* removes the arrow and its space */
+            }
+        }
+    }
+}
+
+
+/*origin*/
+
+
+.origin {
+
+    .origin-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0 , 1fr)); /* text and image in two equal columns */
+        gap: 2rem;
+        
+        align-items: space-around;
+        justify-content: center;  /* remove if you don't like the sushi change */
+
+
+        .origin-info {
+            display: flex;
+            flex-flow: column wrap;
+            margin-top: 2rem; 
+            padding-left: 16rem;  
+
+            .origin-title {
+
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(3rem, 2.664rem + 1.28vw, 4.2rem); /* fluid title size */
+                font-weight: 500;
+                line-height: 1;
+                letter-spacing: .1rem;
+                color: var(--orange);
+                margin-bottom: 1.25rem;
+                min-width: 18rem;
+                
+
+            }
+
+            .origin-message-1, 
+            .origin-message-2 {
+                font-family: Poppins, sans-serif;
+                font-size: clamp(1rem, 0.72rem + 1.067vw, 2rem); /* fluid text size */
+                font-weight: 300;
+                max-width: 45rem; /* limits the line length */
+                
+
+                line-height: 1.1;       
+                color: var(--white);
+                margin-bottom: .75rem;
+                margin-top: .75rem;
+                
+
+            }
+
+        }
+        
+        
+        .origin-img { 
+
+            min-height: 30rem; 
+            min-width: 30rem;
+            background-image: url(../img/origin.webp); /* sushi image */
+            background-size: contain; /* whole image visible, no cropping */
+            background-repeat: no-repeat;
+            background-position: center center;
+
+        }    
+
+        @media screen and (max-width: 1620px) { /* one column: image under the text */
+            grid-template-columns: 1fr;
+
+            .origin-info {
+                padding-inline: 2.5rem;
+            }
+
+            .origin-img {
+                min-width: 0; /* lets the image shrink on mobile */
+                width: 100%;
+                min-height: clamp(20rem, 80vw, 35rem); /* image height adapts to the screen */
+            }
+        }
+    }
+}
+
+
+
+
+.started {
+
+    .started-container {
+        display: grid;
+        gap: 4rem; /* space between the top and bottom blocks */
+        min-width: 19rem;
+        
+
+        .started-up,
+        .started-down {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); /* big column + narrow column */
+            gap: 3.5rem;
+
+            padding-left: 12rem;
+            padding-right: 12rem;
+        }
+
+        .started-up {
+            align-items: start;
+
+            .started-up-pic {
+                min-height: 35rem;
+                background-image: url(../img/started1.webp); /* vintage shop photo */
+                background-size: cover; /* image fills the box */
+                background-repeat: no-repeat;
+                background-position: center center;
+
+
+                transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(102%); /* slight zoom on hover */
+                
+                }
+            }
+
+            .started-up-text {
+                display: flex;
+                flex-flow: column nowrap; /* title and paragraphs stacked */
+                gap: .75rem;
+
+                .started-up-title {
+                    font-family: "KyivType Sans", sans-serif;
+                    font-size: clamp(2.1rem, 1.876rem + 0.853vw, 2.9rem); /* fluid title size */
+                    font-weight: 500;
+                    line-height: 1;
+                    color: var(--orange);
+                    margin-bottom: .5rem;
+                }
+
+                .started-up-info-1,
+                .started-up-info-2 {
+                    font-family: Poppins, sans-serif;
+                    font-size: clamp(1rem, 0.692rem + 1.173vw, 2.1rem); /* fluid text size */
+                    padding-top: 1.2rem;
+                    font-weight: 400;
+                    line-height: 1.1;
+                    color: var(--orange);
+                }
+            }
+        }
+
+        .started-down {
+            align-items: center;
+
+            .started-down-text {
+
+                .started-down-info-1 {
+
+                    font-family: Poppins, sans-serif;
+                    font-size: clamp(1rem, 0.692rem + 1.173vw, 2.1rem); /* fluid text size */
+                    font-weight: 400;
+                    line-height: 1.1;
+                    color: var(--white);
+
+                }
+            }
+
+            .started-down-pic {
+                min-height: 17rem;
+                background-image: url(../img/started2.webp); /* second photo */
+                background-size: cover; /* image fills the box */
+                background-repeat: no-repeat;
+                background-position: center center;
+
+                transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(102%); /* slight zoom on hover */
+                
+                }
+            }
+        }
+
+        @media (max-width: 1616px) { /* smaller side padding */
+            .started-up,
+            .started-down {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+
+        @media (max-width: 900px) { /* mobile: one column */
+            .started-up,
+            .started-down {
+                grid-template-columns: 1fr;
+                padding-inline: 0; /* the section already adds side padding */
+            }
+
+            .started-up .started-up-pic {
+                min-height: 24rem;
+            }
+        }
+    }
+}
+
+.actuality {
+
+    .actuality-container {
+        display: grid;
+        
+        grid-template-columns: repeat(2, minmax(0 , 1fr)); /* text and photo in two equal columns */
+
+        padding-left: 12rem;
+        padding-right: 12rem;
+        gap: 5rem;
+
+        align-items: center; /* centers text and photo vertically */
+        justify-content: center;
+
+
+        .actuality-text {
+
+            padding-left: 5rem;
+
+            .actuality-title {
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(3rem, 2.664rem + 1.28vw, 4.2rem);; /* fluid title size */
+                font-weight: 500;
+                line-height: 1;
+                letter-spacing: .1rem;
+                color: var(--orange);
+                margin-bottom: 1.25rem;
+                padding-top: 2rem;
+
+            }
+
+            .actuality-info-1 {
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(1.2rem, 1.004rem + 0.747vw, 2.3rem); /* fluid text size */
+                font-weight: 300;
+                line-height: 1;
+                letter-spacing: .1rem;
+                color: var(--orange);
+                margin-bottom: 1.25rem;
+                max-width: 51rem; /* limits the line length */
+
+            }
+
+            .actuality-info-2 {
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(1.2rem, 1.004rem + 0.747vw, 2.3rem); /* fluid text size */
+                font-weight: 300;
+                line-height: 1;
+                letter-spacing: .1rem;
+                color: var(--orange);
+                margin-bottom: 1.25rem;
+                max-width: 42rem; /* limits the line length */
+
+            }
+
+            .actuality-signature { 
+
+                font-family: "KyivType Sans", sans-serif;
+                font-size: clamp(2.6rem, 2.2rem + 1.5vw, 3.8rem); /* fluid signature size */
+                font-weight: 100;
+                line-height: 1;
+                letter-spacing: .1rem;
+                color: var(--orange);
+                margin-bottom: 1.25rem;
+                padding-top: 1rem;
+
+
+            }
+
+        }
+        .actuality-pic {
+
+
+            img {
+                width: 75%;
+                height: 75%;
+                object-fit: cover; /* fills its box without distortion */
+                object-position: center top; /* keeps the top of the photo visible */
+
+            }
+
+
+            transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(102%); /* slight zoom on hover */
+                
+            }
+
+
+            
+        }
+
+
+
+        @media (max-width: 1700px) { /* one column: photo under the text */
+            grid-template-columns: minmax(0, 1fr);
+            padding-left: 2.5rem;
+            padding-right: 2.5rem;
+            gap: 3rem;
+
+            .actuality-text {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+
+        }
+
+        @media (max-width: 900px) { /* mobile */
+            padding-inline: 0; /* the section already adds side padding */
+            gap: 2rem;
+
+            .actuality-pic img {
+                width: 100%; /* photo takes the full width */
+                min-width: 0;
+            }
+        }
+
+    }
+}
+
+.gallery {
+
+    .gallery-container {
+
+        margin-left: clamp(0.5rem, -3.84rem + 16.533vw, 16rem); /* fluid side margin */
+        margin-right: clamp(0.5rem, -3.84rem + 16.533vw, 16rem);      
+
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, .7fr); /* wide column + narrow column */
+        grid-template-rows:
+            clamp(11.375rem, 0.56rem + 41.2vw, 50rem)    /* big top photo */
+            clamp(5.625rem, -0.15rem + 22vw, 26.25rem)   /* two middle photos */
+            clamp(3.938rem, 0.84rem + 11.8vw, 15rem);    /* bottom photo */
+        grid-template-areas: /* position of each photo in the grid */
+        "gal1 gal1"
+        "gal2-1 gal2-2"
+        "gal3 gal3";
+        gap: clamp(.7rem, 1.1vw, 1.4rem);
+
+
+
+
+        .work {
+
+            &.gallery-1 {
+                grid-area: gal1;
+
+
+                transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(101%); /* slight zoom on hover */
+                
+                }
+
+            }
+
+            &.gallery-2-1 {
+                grid-area: gal2-1;
+
+                transition: transform .3s ease-in-out;
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(101%);
+                
+                }
+            }
+
+            &.gallery-2-2 {
+                grid-area: gal2-2;
+            
+                transition: transform .3s ease-in-out;
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(101%);
+                
+                }
+            }
+
+            &.gallery-3 {
+                grid-area: gal3;
+
+                transition: transform .3s ease-in-out;
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(101%);
+                
+                }
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* photos fill their cell without distortion */
+                object-position: center center;
+            } 
+        }
+
+        @media (max-width: 900px) {
+            margin-left: 1;
+            margin-right: 1;  
+        }
+    }
+}
+
+
+.rewards {
+
+    .rewards-container {
+
+        margin-left: clamp(2.5rem, -1.28rem + 14.4vw, 12rem); /* fluid side margin */
+        margin-right: clamp(2.5rem, -1.28rem + 14.4vw, 12rem);               
+        font-family: "KyivType Sans", sans-serif;
+
+        .rewards-title {
+            align-self: flex-start;
+            color: var(--orange);
+            font-size: clamp(2.6rem, 1.928rem + 2.56vw, 5rem); /* fluid title size */
+            font-weight: 300;
+            margin-bottom: clamp(4rem, 2.88rem + 4.267vw, 8rem);
+
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); /* three equal columns */
+            grid-template-areas: /* zigzag layout of texts and photos ("." = empty cell) */
+            "omakase  foto1     .    "
+            "foto2    michelin  foto3"
+            ".        foto4     sake ";
+            gap: clamp(1.8rem, 1.184rem + 2.347vw, 4rem);
+
+
+
+            .grid {
+
+                &.grid-text-1 {
+
+                    grid-area: omakase;
+                    color: var(--white);
+
+                    .title-1 {
+                        font-size: clamp(1.8rem, 1.66rem + 0.533vw, 2.3rem); /* fluid award title size */
+                        font-weight: 400;
+                        padding-bottom: .75rem;
+                        line-height: .9;
+
+                    }
+
+                    .info-1 {
+                        font-size: clamp(0.9rem, 0.732rem + 0.64vw, 1.5rem); /* fluid text size */
+                        font-weight: 200;
+
+                    }
+                }
+
+                &.grid-foto-1 {
+                    grid-area: foto1;
+                    transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                    &:hover,
+                    &:focus-visible {
+
+                        transform: scale(102%); /* slight zoom on hover */
+                
+                    }
+
+                }
+
+                &.grid-foto-2 {
+                    grid-area: foto2;
+                    transition: transform .3s ease-in-out;
+
+                    &:hover,
+                    &:focus-visible {
+
+                        transform: scale(102%);
+                
+                    }
+
+                }
+
+                &.grid-text-2 {
+                    grid-area: michelin;
+                    color: var(--orange);
+
+                    .title-2 {
+                        font-size: clamp(1.8rem, 1.66rem + 0.533vw, 2.3rem);
+                        font-weight: 400;
+                        padding-bottom: .75rem;                       
+                    }
+
+                    .info-2 {
+                        font-size: clamp(0.9rem, 0.732rem + 0.64vw, 1.5rem);
+                        font-weight: 200;
+                    }
+                }
+
+                &.grid-foto-3 {
+                    grid-area: foto3;
+                    transition: transform .3s ease-in-out;
+
+                    &:hover,
+                    &:focus-visible {
+
+                        transform: scale(102%);
+                
+                    }
+
+                }
+
+                &.grid-foto-4 {
+                    grid-area: foto4;
+                    transition: transform .3s ease-in-out;
+
+                    &:hover,
+                    &:focus-visible {
+
+                        transform: scale(102%);
+                
+                    }
+
+                }
+
+                &.grid-text-3 {
+                    grid-area: sake;
+                    color: var(--white);
+                    
+                    .title-3 {
+                        font-size: clamp(1.8rem, 1.66rem + 0.533vw, 2.3rem);
+                        font-weight: 400;
+                        padding-bottom: .75rem;
+                        
+                    }
+
+                    .info-3 {
+                        font-size: clamp(0.9rem, 0.732rem + 0.64vw, 1.5rem);
+                        font-weight: 200;
+                    }
+                }
+
+                img {
+
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* photos fill their cell without distortion */
+                object-position: center center;
+                
+                }
+
+            }
+
+            @media ( max-width: 1300px) { /* tablets: two columns */
+
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas: 
+                "omakase foto1"
+                "foto2 michelin"
+                "sake foto3"
+                "foto4 foto4";
+
+            }
+
+
+            @media ( max-width: 700px) { /* mobile: one column, photo above each text */
+
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                "foto1"    
+                "omakase"
+                "foto2 "
+                "michelin"
+                "foto3"
+                "sake"
+                " foto4";
+
+            }
+
+        }
+
+    }
+}
