@@ -1,0 +1,346 @@
+.team-chef {
+
+    .team-chef-container {
+
+        margin-left: clamp(2.5rem, 2.01rem + 1.867vw, 4.25rem); /* fluid side margin */
+        margin-right: clamp(2.5rem, 2.01rem + 1.867vw, 4.25rem);
+
+        font-family: "KyivType Sans", sans-serif;
+
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) minmax(0, 1fr); /* tall photo + narrow column + text column */
+        grid-template-areas:                        /* 3 cells per row */
+            "flarga fancha fancha"
+            "flarga title  text1 "
+            "flarga name   text2 ";
+
+
+        .team-chef-larga { /* tall photo on the left */
+            grid-area: flarga;
+            padding-right: 1rem;
+            transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(102%); /* slight zoom on hover */
+                
+            }
+        }
+
+        .team-chef-ancha { /* wide photo on top */
+            grid-area: fancha;
+            transition: transform .3s ease-in-out;
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(102%);
+                
+            }
+            
+        }
+
+        .team-chef-motto {
+            display: contents;                      /* its children become direct grid items */
+
+            .team-chef-title {
+                grid-area: title;
+                font-weight: 200;
+                font-size: clamp(1.2rem, 0.528rem + 2.56vw, 3.6rem); /* fluid title size */
+                padding-block: 2rem;
+                line-height: 1;
+                
+            }
+
+            .team-chef-name {
+                grid-area: name;
+                font-weight: 400;
+                color: var(--gold);
+                font-size: clamp(1rem, 0.076rem + 3.52vw, 4.3rem); /* fluid name size */
+                max-width: 2ch; /* forces first name and surname onto separate lines */
+                line-height: 1.1;
+            }
+        }
+
+        .team-chef-info {
+            display: contents; /* its children become direct grid items */
+            font-size: clamp(0.6rem, 0.432rem + 0.64vw, 1.2rem); /* fluid text size */
+
+            .team-chef-text-1 {
+                grid-area: text1;
+                padding-bottom: 1rem;
+                padding-top: 2rem;
+                padding-right: 2rem;
+                line-height: 1.6;
+            }
+
+            .team-chef-text-2 {
+                grid-area: text2;
+                padding-right: 2rem;
+                line-height: 1.6;
+
+            }
+        }
+
+
+        @media (max-width: 1000px) { /* tablets and mobile */
+
+            .team-chef-ancha {
+                display: none; /* hides the wide photo */
+            }
+
+            .team-chef-larga {
+                margin-bottom: .75rem;
+
+                width: 100%;
+                height: auto;
+                aspect-ratio: 4 / 3; /* photo box proportion */
+                object-fit: cover; /* fills the box without distortion */
+                object-position: center 28%; /* crop starts just above the head */
+            }
+
+            gap: clamp(0.4rem, -0.034rem + 1.655vw, 1rem);
+
+            grid-template-columns: minmax(0, .5fr) minmax(0, 1fr) minmax(0, .9fr);
+            grid-template-areas: /* text on top, photo at the bottom */
+                "name text1   text1"
+                "title text2  text2"
+                "flarga flarga flarga";
+
+            margin-left: 0;
+            margin-right: 0;
+
+
+            .team-chef-motto {
+
+                .team-chef-title {
+                    padding-block: 0;
+                }
+            }
+
+            .team-chef-info {
+
+                .team-chef-text-1 {
+                    padding-bottom: 0;
+                    padding-top: 0;
+                    padding-right: 0;
+                }
+
+                .team-chef-text-2 {
+                    padding-right: 0;
+                    padding-bottom: clamp(1rem, 0.276rem + 2.759vw, 2rem); /* space before the photo */
+                }
+            }
+
+        }
+
+    
+
+
+        @media (max-width: 500px) { /* small mobile */
+
+
+            .team-chef-motto {
+
+                .team-chef-title {
+                    align-self: center; /* centers the title vertically in its cell */
+                    padding-bottom: 1rem;
+                }
+            }
+
+        }
+    }
+}
+
+.team-company {
+    .team-company-container {
+        display: flex; /* the three team members side by side */
+        flex-flow: row wrap; /* they wrap onto new lines on small screens */
+        justify-content: space-around;
+        font-family: "KyivType Sans", sans-serif;
+
+        margin-left: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+
+        .team-company-1,
+        .team-company-2,
+        .team-company-3{
+            display: flex;
+            flex-flow: column; /* photo, name, role and text stacked */
+            justify-content: center;
+            align-items: center;
+            gap: .8rem;
+
+            img {
+                width: 19rem; /* fixed portrait size */
+                height: 19rem;
+
+            }
+
+            .company-name-1,
+            .company-name-2,
+            .company-name-3 {
+                color: var(--orange);
+                font-size: clamp(1.7rem, 1.588rem + 0.427vw, 2.1rem);
+                font-weight: 400;
+
+                display: flex; /* icon - name - icon in one row */
+                justify-content: space-between;
+                align-items: center;
+                gap: clamp(.6rem, .5rem + .4vw, 1rem);
+
+                .insta,
+                .twit {
+                    margin-top: .2rem;
+                    width: clamp(1.2rem, 1.088rem + 0.427vw, 1.6rem); /* fluid icon size */
+                    height: clamp(1.2rem, 1.088rem + 0.427vw, 1.6rem);
+                    background-size: contain; /* whole icon visible */
+                    background-repeat: no-repeat;
+                    background-position: center;
+                }
+
+                .insta {
+                    background-image: url(/2WEB-A-Practica3-BlasVilarMartin/kuro/assets/img/insta-oran.svg); /* orange Instagram icon */
+                }
+                
+                .twit {
+                    background-image: url(/2WEB-A-Practica3-BlasVilarMartin/kuro/assets/img/twit-oran.svg); /* orange Twitter icon */
+                }
+            }
+
+            .company-use-1,
+            .company-use-2,
+            .company-use-3 {
+                color: var(--orange);
+                font-size: 1.5rem;
+                font-weight: 500;
+            }
+
+            .company-info-1,
+            .company-info-2,
+            .company-info-3 {
+                color: var(--white);
+                font-size: 1.4rem;
+                font-weight: 200;
+                max-width: 19ch; /* limits the line length */
+
+                margin-bottom: 9rem; /* space below each team member */
+
+            }
+        }
+    }
+}
+
+
+
+.ingredients {
+
+    .ingredients-container {
+
+        font-family: "KyivType Sans", sans-serif;
+        margin-left: clamp(0.5rem, -0.62rem + 4.267vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(0.5rem, -0.62rem + 4.267vw, 4.5rem);
+        color: var(--orange);
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* two equal columns */
+        grid-template-areas: /* position of each element in the grid */
+            "title subtitle"
+            "info  foto1"
+            "foto2 foto2";
+            gap: .5rem;        
+
+        .ingredients-1-title {
+            grid-area: title;
+            font-size: clamp(2.5rem, 1.52rem + 3.733vw, 6rem); /* fluid title size */
+            font-weight: 200;
+            line-height: 1;                                
+            margin-bottom: 2rem;
+
+        }
+
+        .ingredients-1-subtitle {
+            grid-area: subtitle;
+            align-self: end; /* aligns the subtitle with the bottom of the title */
+            font-size: clamp(1.4rem, 1.176rem + 0.853vw, 2.2rem); 
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+
+        .ingredients-2-info {
+
+            display: flex; /* centers the text inside its cell */
+            justify-content: center;
+            align-items: center;
+
+
+            grid-area: info;
+            font-size: clamp(1.2rem, 1.06rem + 0.533vw, 1.7rem); /* fluid text size */
+            font-weight: 400;
+            line-height: 1.4;
+            max-width: 45ch; /* limits the line length */
+        }
+
+        .ingredients-2-foto {
+            grid-area: foto1;
+            width: 100%;                                   
+            aspect-ratio: 16 / 4; /* very wide panoramic strip */
+            object-fit: cover; /* fills the box without distortion */
+            object-position: center;                       
+
+            transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(101%); /* slight zoom on hover */
+                
+            }
+        }
+
+
+        .ingredients-3-foto {
+            grid-area: foto2;
+            width: 100%;                                   
+            height: clamp(8rem, 6rem + 5vw, 12rem); /* fluid photo height */
+            object-fit: cover; /* fills the box without distortion */
+            object-position: center;                        
+            margin-top: clamp(0rem, -0.5rem + 1.5vw, 1.5rem); 
+            transition: transform .3s ease-in-out;
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(101%);
+                
+            }
+        }
+
+
+        @media (max-width: 1200px) { /* one column, photo on top */
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                "foto1"    
+                "title"
+                "subtitle"
+                "info"
+                "foto2";
+
+
+
+            .ingredients-2-foto {
+                margin-bottom: 1rem;
+            }
+
+            .ingredients-3-foto {
+                
+                margin-top: 1.8rem;
+    
+            }
+        }
+
+    }
+}
