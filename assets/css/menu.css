@@ -1,0 +1,724 @@
+.menu-hero {
+
+    .menu-hero-container {
+
+        display: flex; /* image and text side by side */
+        flex-flow: row wrap; /* text drops below the image when space runs out */
+        justify-content: space-around;
+
+        margin-left: clamp(1.5rem, 0.66rem + 3.2vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(1.5rem, 0.66rem + 3.2vw, 4.5rem);
+
+        
+
+        .menu-hero-left {
+
+        }
+
+        .menu-hero-left img {
+
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* fills its box without distortion */
+            object-position: center;
+            
+        }
+            
+         
+
+
+
+
+
+        .menu-hero-right {
+
+            display: flex;
+            flex-flow: column nowrap; /* motto above the info */
+            align-items: center;
+
+
+            .menu-hero-motto {
+
+                font-family: "KyivType Sans", sans-serif;
+                color: var(--white);
+                margin-top: 3rem;
+                padding-left: clamp(0rem, -0.84rem + 3.2vw, 3rem); /* fluid left space, 0 on mobile */
+
+                .menu-hero-title {
+
+                    font-size: 2.8rem;
+                    font-weight: 500;
+                    line-height: 1;
+                    font-weight: 600;
+                    margin-bottom: 1.3rem;
+
+
+                }
+
+                .menu-hero-text-1 {  
+                    font-size: clamp(1.6rem, 1.46rem + 0.533vw, 2.1rem); /* fluid text size */
+                    font-weight: 300;
+                    line-height: 1;
+                    margin-bottom: 2rem;
+                    max-width: 42ch; /* limits the line length */
+
+                }
+
+                .menu-hero-text-2 {
+
+                    font-size: clamp(1.6rem, 1.46rem + 0.533vw, 2.1rem);
+                    font-weight: 300;
+                    line-height: 1;
+                    margin-bottom: 5rem;
+                    max-width: 45ch; /* limits the line length */
+
+                }
+
+            }
+
+            .menu-hero-info {
+
+                display: flex; /* the two highlights side by side */
+                flex-flow: row wrap;
+                gap: 2rem;
+
+                padding-left: clamp(0rem, -0.84rem + 3.2vw, 3rem);
+
+
+                .menu-hero-info-1,
+                .menu-hero-info-2 {
+
+
+                    font-family: "KyivType Sans", sans-serif;
+                    font-size: clamp(2.1rem, 2.016rem + 0.32vw, 2.4rem); /* fluid highlight size */
+                    font-weight: 500;
+                    max-width: 12ch; /* forces the text to break into two lines */
+                    line-height: 1;
+                    color: var(--orange);
+                    border-bottom: 1px solid var(--white); /* white line under each highlight */
+                    padding-bottom: clamp(1.6rem, 1.488rem + 0.427vw, 2rem);
+
+
+                }
+            }
+        }
+    }
+}
+
+.menu-plates {
+
+    .menu-plates-container {
+
+        font-family: "KyivType Sans", sans-serif;
+        margin-left: clamp(1.5rem, 1.433rem + 2.556vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(1.5rem, 1.433rem + 2.556vw, 4.5rem);
+
+        display: flex; /* dish list on the left, big photo on the right */
+        flex-flow: row nowrap;
+        justify-content: space-between;
+        gap: 4rem;
+
+
+
+        .menu-plates-right {
+
+            display: flex;
+            flex-flow: column wrap;
+
+
+            .menu-plates-header {
+                font-size: clamp(3rem, 2.933rem + 2.556vw, 6rem); /* fluid header size */
+                font-weight: 200;
+                max-width: 12ch; /* forces the header to break into two lines */
+                line-height: 1;
+                align-self: flex-start;
+
+                margin-bottom: 5rem;
+            }
+
+            .menu-plates-info {
+
+                display: flex;
+                flex-flow: column wrap; /* dishes stacked vertically */
+                gap: 7rem; /* space between dishes */
+
+
+
+                .menu-plates-info-1 {
+                    color: var(--orange);
+
+                    display: flex; /* photo and text side by side */
+                    flex-flow: row wrap; /* text drops below the photo on small screens */
+                    align-items: center;
+
+
+                    .menu-plates-pic-1 {
+                        width: clamp(23.75rem, 23.666rem + 3.195vw, 27.5rem); /* fluid photo width */
+                        height: clamp(12.5rem, 12.416rem + 3.195vw, 16.25rem); /* fluid photo height */
+                        padding-right: 3rem;
+                        margin-bottom: 3rem;
+
+                    }
+
+                    .menu-plates-text-1 {
+
+                        .menu-plates-title-1,
+                        .menu-plates-message-1 {
+                            display: flex;
+                            flex-flow: column;
+                        }
+
+                        .menu-plates-title-1 {
+                            font-size: 2.4rem;
+                            font-weight: 500;
+                            padding-bottom: .8rem;
+                        }
+
+                        .menu-plates-message-1 {
+                            font-size: 1.7rem;
+                            font-weight: 300;
+                            max-width: 28ch; /* limits the line length */
+                        }
+
+                    }
+                }
+
+                .menu-plates-info-2 { /* same layout, text first and photo second */
+                    color: var(--white);
+
+                    display: flex;
+                    flex-flow: row wrap;
+                    align-items: center;
+
+                    .menu-plates-text-2 {
+
+                        .menu-plates-title-2,
+                        .menu-plates-message-2 {
+                            display: flex;
+                            flex-flow: column;
+                        }
+
+                        .menu-plates-title-2 {
+                            font-size: 2.4rem;
+                            font-weight: 500;
+                            padding-bottom: .8rem;
+                        }
+
+                        .menu-plates-message-2 {
+                            font-size: 1.7rem;
+                            font-weight: 200;
+                            max-width: 28ch;
+                        }
+
+                    }
+
+                    .menu-plates-pic-2 {
+                        width: clamp(23.75rem, 23.666rem + 3.195vw, 27.5rem);
+                        height: clamp(12.5rem, 12.416rem + 3.195vw, 16.25rem);
+                        margin-top: 3rem;
+                        padding-right: 3rem;
+
+
+                    }
+                }
+
+                .menu-plates-info-3 {
+                    color: var(--orange);
+
+                    display: flex;
+                    flex-flow: row wrap;
+                    align-items: center;
+
+                    .menu-plates-pic-3 {
+                        width: clamp(23.75rem, 23.666rem + 3.195vw, 27.5rem);
+                        height: clamp(12.5rem, 12.416rem + 3.195vw, 16.25rem);
+                        padding-right: 3rem;
+                        margin-bottom: 3rem;
+
+
+                    }
+
+                    .menu-plates-text-3 {
+
+                        .menu-plates-title-3,
+                        .menu-plates-message-3 {
+                            display: flex;
+                            flex-flow: column;
+                        }
+
+                        .menu-plates-title-3 {
+                            font-size: 2.4rem;
+                            font-weight: 500;
+                            padding-bottom: .8rem;
+                        }
+
+                        .menu-plates-message-3 {
+                            font-size: 1.7rem;
+                            font-weight: 300;
+                            max-width: 28ch;
+                        }
+
+                    }
+                }
+
+                .menu-plates-info-4 {
+                    color: var(--white);
+
+                    display: flex;
+                    flex-flow: row wrap;
+                    align-items: center;
+
+                    .menu-plates-text-4 {
+
+                        .menu-plates-title-4,
+                        .menu-plates-message-4 {
+                            display: flex;
+                            flex-flow: column;
+                        }
+
+                        .menu-plates-title-4 {
+                            font-size: 2.4rem;
+                            font-weight: 500;
+                            padding-bottom: .8rem;
+                        }
+
+                        .menu-plates-message-4 {
+                            font-size: 1.7rem;
+                            font-weight: 200;
+                            max-width: 28ch;
+                        }
+
+                    }
+
+                    .menu-plates-pic-4 {
+                        width: clamp(23.75rem, 23.666rem + 3.195vw, 27.5rem);
+                        height: clamp(12.5rem, 12.416rem + 3.195vw, 16.25rem);
+                        margin-top: 3rem;
+                        padding-right: 3rem;
+
+                    }
+
+                }
+
+                .menu-plates-info-5 {
+                    color: var(--orange);
+
+                    display: flex;
+                    flex-flow: row wrap;
+                    align-items: center;
+
+                    .menu-plates-pic-5 {
+                        width: clamp(23.75rem, 23.666rem + 3.195vw, 27.5rem);
+                        height: clamp(12.5rem, 12.416rem + 3.195vw, 16.25rem);
+                        padding-right: 3rem;
+                        margin-bottom: 3rem;
+
+
+                    }
+
+                    .menu-plates-text-5 {
+
+                        .menu-plates-title-5,
+                        .menu-plates-message-5 {
+                            display: flex;
+                            flex-flow: column;
+                        }
+
+                        .menu-plates-title-5 {
+                            font-size: clamp(2rem, 1.888rem + 0.427vw, 2.4rem); /* fluid dish title size */
+                            font-weight: 500;
+                            padding-bottom: .5rem;
+                        }
+
+                        .menu-plates-message-5 {
+                            font-size: clamp(1.4rem, 1.316rem + 0.32vw, 1.7rem); /* fluid description size */
+                            font-weight: 300;
+                            max-width: 28ch;
+                        }
+
+                    }
+                }
+
+            }
+
+        }
+
+        .menu-plates-pic { /* big photo on the right */
+            display: flex;
+            flex-flow: row;
+            width: clamp(20rem, 30vw, 40rem); /* fluid photo width */
+            flex-shrink: 0; /* the photo never gets squashed */
+
+            .menu-plates-foto {
+                
+                width: 100%;
+                height: 100%;
+                object-fit: contain; /* whole photo visible, no cropping */
+                object-position: center;
+            }
+
+            @media (max-width: 1600px) {
+                display: none; /* hides the big photo on smaller screens */
+            }
+
+        }
+
+
+
+    }
+}
+
+
+.menu-degustation {
+
+    .menu-degustation-container {
+
+        font-family: "KyivType Sans", sans-serif;
+        margin-left: clamp(1.5rem, 1.433rem + 2.556vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(1.5rem, 1.433rem + 2.556vw, 4.5rem);
+
+        display: flex;
+        flex-flow: column nowrap; /* title above the two menus */
+        align-items: center;
+
+
+        .degustation-title {
+            font-size: clamp(3.3rem, 2.5rem + 3vw, 6rem); /* fluid title size */
+            color: var(--orange);
+            font-weight: 200;
+            line-height: 1;
+            text-align: center;
+            margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+        }
+
+
+        .degustation-types {
+            width: 100%;
+            
+            max-width: 110rem; /* maximum width of both menus together */
+
+            display: flex; /* the two menu cards side by side */
+            flex-flow: row wrap; /* cards stack on small screens */
+            gap: 2rem;
+
+
+            .degustation-left { /* Kuro menu card */
+                flex: 1; /* both cards share the space equally */
+                min-width: min(100%, 36rem); /* wraps below 36rem without overflowing on mobile */
+
+                display: flex;
+                flex-flow: column nowrap; /* title, dishes and footer stacked */
+
+                background-color: #0b0b0b;
+                border: 2px solid var(--gold); /* gold frame */
+
+
+                .degustation-title-1 {
+                    font-size: clamp(2.6rem, 2rem + 2vw, 4rem);
+                    font-weight: 200;
+                    color: var(--white);
+                    text-align: center;
+                    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+                    border-bottom: 1px solid rgba(255, 255, 255, .1); /* subtle divider line */
+                }
+
+                .degustation-content-1 {
+
+                    flex: 1; /* fills the free height so footers line up */
+
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* dishes in two columns */
+
+                    padding: 2rem 2rem;
+
+
+                    .dish-column {
+
+                        .dish {
+                            padding-block: .6rem;
+                            border-bottom: 1px solid rgba(255, 255, 255, .08); /* line between dishes */
+
+                            &:last-child {
+                                border-bottom: none; /* no line after the last dish */
+                            }
+
+                            .dish-number {
+                                font-size: .8rem;
+                                color: var(--gold);
+                                margin-bottom: .4rem;
+                            }
+
+                            .dish-name {
+                                font-size: clamp(1rem, 0.944rem + 0.213vw, 1.2rem);
+                                color: rgba(255, 255, 255, .8); /* slightly faded white */
+                                margin-bottom: .3rem;
+                            }
+
+                            .dish-info {
+                                font-size: clamp(0.8rem, 0.744rem + 0.213vw, 1rem);
+                                color: rgba(255, 255, 255, .4); /* more faded white */
+                            }
+                        }
+
+                        &.dish-column-1 {
+                            padding-right: 2.5rem;
+                            border-right: 1px solid rgba(255, 255, 255, .1); /* vertical line between columns */
+                        }
+
+                        &.dish-column-2 {
+                            padding-left: 2.5rem;
+                        }
+                    }
+
+
+                    @media (max-width: 800px) { /* mobile: dishes in one column */
+
+                        grid-template-columns: minmax(0, 1fr);
+
+                        .dish-column {
+
+                            &.dish-column-1 {
+                                padding-right: 0;
+                                border-right: none; /* removes the vertical line */
+
+                                .dish {
+                                    border-bottom: 1px solid rgba(255, 255, 255, .08); /* keeps the line under dish 06 */
+                                }
+                            }
+
+                            &.dish-column-2 {
+                                padding-left: 0;
+                            }
+                        }
+                    }
+
+                }
+
+                .degustation-footer-1 {
+                    display: flex; /* price and button side by side */
+                    flex-flow: row wrap;
+                    justify-content: space-between; /* price left, button right */
+                    align-items: center;
+                    gap: 1.5rem;
+
+                    padding: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(2rem, 1.44rem + 2.133vw, 4rem);
+                    border-top: 1px solid rgba(255, 255, 255, .1);
+
+
+                    .money-1 {
+                        color: var(--gold);
+                        font-size: clamp(2.4rem, 2rem + 1.5vw, 3.5rem); /* fluid price size */
+                        font-weight: 200;
+                    }
+
+                    .btn-degustation-1 {
+                        border-radius: 0;
+                        border: 1px solid var(--gold);
+                        background-color: var(--gold);
+                        color: var(--dark);
+                        padding: clamp(0.6rem, 0.432rem + 0.64vw, 1.2rem) clamp(0.9rem, 0.312rem + 2.24vw, 3rem); /* fluid button size */
+                        font-size: clamp(0.6rem, 0.516rem + 0.32vw, 0.9rem);
+                        font-weight: 500;
+                        text-transform: uppercase;
+                        cursor: pointer; /* hand cursor on hover */
+
+                        transition: background-color .3s ease-in-out,
+                                    color .3s ease-in-out; /* smooth colour change on hover */
+                        &:hover,
+                        &:focus-visible {
+
+                            background-color: var(--black); /* colours swap on hover */
+                            color: var(--gold);
+                        }                    
+                    }
+                }
+
+            }
+
+
+            .degustation-right { /* Sakura menu card, same layout in orange */
+                flex: 1;
+                min-width: min(100%, 36rem);
+
+                display: flex;
+                flex-flow: column nowrap;
+
+                background-color: #0b0b0b;
+                border: 2px solid var(--orange); /* orange frame */
+
+
+                .degustation-title-2 {
+                    font-size: clamp(2.6rem, 2rem + 2vw, 4rem);
+                    font-weight: 200;
+                    color: var(--white);
+                    text-align: center;
+                    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+                    border-bottom: 1px solid rgba(255, 255, 255, .1);
+                }
+
+                .degustation-content-2 {
+                    flex: 1; /* fills the free height so footers line up */
+                    padding: 2rem 2rem;
+
+
+                    .dish-column {
+
+                        .dish {
+                            padding-block: .6rem;
+                            border-bottom: 1px solid rgba(255, 255, 255, .08);
+
+                            &:last-child {
+                                border-bottom: none;
+                            }
+
+                            .dish-number {
+                                font-size: .8rem;
+                                color: var(--orange);
+                                margin-bottom: .4rem;
+                            }
+
+                            .dish-name {
+                                font-size: clamp(1rem, 0.944rem + 0.213vw, 1.2rem);
+                                color: rgba(255, 255, 255, .8);
+                                margin-bottom: .3rem;
+                            }
+
+                            .dish-info {
+                                font-size: clamp(0.8rem, 0.744rem + 0.213vw, 1rem);
+                                color: rgba(255, 255, 255, .4);
+                            }
+                        }
+
+                        &.dish-column-3 {
+
+                        }
+                    }
+                }
+
+                .degustation-footer-2 {
+                    display: flex;
+                    flex-flow: row wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 1.5rem;
+
+                    padding: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(2rem, 1.44rem + 2.133vw, 4rem);
+                    border-top: 1px solid rgba(255, 255, 255, .1);
+
+
+                    .money-2 {
+                        color: var(--orange);
+                        font-size: clamp(2rem, 1.58rem + 1.6vw, 3.5rem);
+                        font-weight: 200;
+                    }
+
+                    .btn-degustation-2 {
+                        border-radius: 0;
+                        border: 1px solid var(--orange);
+                        background-color: var(--dark);
+                        color: var(--orange);
+                        padding: clamp(0.6rem, 0.432rem + 0.64vw, 1.2rem) clamp(0.9rem, 0.312rem + 2.24vw, 3rem);
+                        font-size: clamp(0.6rem, 0.516rem + 0.32vw, 0.9rem);
+                        font-weight: 500;
+                        text-transform: uppercase;
+                        cursor: pointer;
+
+                        transition: background-color .3s ease-in-out,
+                                    color .3s ease-in-out;
+                        &:hover,
+                        &:focus-visible {
+
+                            background-color: var(--orange); /* button fills with orange on hover */
+                            color: var(--dark);
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+    }
+}
+
+
+.menu-reserve {
+
+    .menu-reserve-container {
+
+        display: flex;
+        flex-flow: column nowrap; /* all elements stacked */
+        justify-content: center;
+        align-items: center; /* everything centered horizontally */
+        font-family: "KyivType Sans", sans-serif;
+        margin-left: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+        
+        
+        .menu-reserve-title {
+            color: var(--white);
+            font-size: 5rem;
+            font-weight: 300;
+            padding-bottom: clamp(4rem, 4.44rem + 2.133vw, 5rem);   
+            line-height: 1.2; 
+            text-align: center;
+        }
+
+        .menu-reserve-info {
+            color: var(--white);
+            font-size: clamp(1.4rem, 1.316rem + 0.32vw, 1.7rem); /* fluid text size */
+            font-weight: 200;
+            max-width: 72rem; /* limits the line length */
+            text-align: center;
+            padding-bottom: 3rem;
+        }
+
+        .menu-reserve-queue {
+            color: var(--orange);
+            font-size: clamp(2rem, 2.016rem + 0.32vw, 2.4rem);
+            font-weight: 400;
+            line-height: 1;
+            padding-bottom: 5rem;
+        }
+
+        .menu-reserve-button {
+            margin-bottom: 4rem;
+            
+            .menu-reserve-button-1 {
+
+                border: 1px solid var(--orange);
+                padding: clamp(0.7rem, 0.616rem + 0.32vw, 1rem) clamp(1.8rem, 1.66rem + 0.533vw, 2.3rem); /* fluid button size */
+                border-radius: 9999px; /* fully rounded pill shape */
+                text-decoration: none; /* removes the link underline */
+                color: var(--orange);
+                font-size: clamp(1.3rem, 1.104rem + 0.747vw, 2rem);
+                
+                transition: background-color .3s ease-in-out,
+                color .3s ease-in-out; /* smooth colour change on hover */
+
+                &:hover,
+                &:focus-visible {
+                background-color: var(--orange); /* button fills with orange on hover */
+                color: var(--dark);
+        
+                }
+
+            }
+
+        }
+
+        .menu-reserve-foto {
+            
+            transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(102%); /* slight zoom on hover */
+                
+            }
+
+        }
+
+    }
+}
