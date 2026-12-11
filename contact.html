@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact · Kuro</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/contact.css">
+    <script src="./assets/js/menu.js" defer></script>  <!--el defer dice que carge el script y lo ponga en funcionamiento nada mas se cargue la pagina--> 
+
+
+</head>
+<body>
+
+
+    <header class="site-header header-contact">
+        
+        <div class="logo">
+            <img src="./assets/img/logonew.webp" alt="Kuro">
+        </div>
+
+        <button class="menu-toggle" id="nav-icon" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open Menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
+            <ul class="primary-nav__list">
+
+                <li><a href="./index.html" class="nav-link" data-replace="Home"><span>Home</span></a></li>
+                <li><a href="./team.html" class="nav-link" data-replace="Team"><span>Team</span></a></li>
+                <li><a href="./menu.html" class="nav-link" data-replace="Menu"><span>Menu</span></a></li>
+                <li><a href="./contact.html" class="nav-link" data-replace="Contact"><span>Contact</span></a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+
+
+
+    <section class="reserve">
+        <div class="reserve-container">
+            <div class="reserve-left">
+                <div class="left-title">Reserve A Table</div>
+                <div class="left-subtitle">An unforgettable evening awaits</div>
+                <img class="left-foto" src="./assets/img/form-table-contact.webp" alt="Table set for dinner at Kuro">
+                
+            </div>
+            <div class="reserve-right">
+
+                <form class="right-form" action="" method="post">
+
+                    <div class="right-visit">
+                        <div class="right-visit-title">Your visit</div>
+
+                        <div class="right-visit-fields">
+                            <div class="right-field right-field-1">
+                                <label class="right-label" for="persons">Number of persons *</label>
+                                <input class="right-input" type="text "id="persons" name="persons" placeholder="Number of persons" required>
+
+                            </div>
+
+                            <div class="right-field right-field-2">
+                                <label class="right-label" for="date">Date</label>
+                                <input class="right-input" type="date" id="date" name="date">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="right-details">
+                        <div class="right-details-title">Your details</div>
+
+                        <div class="right-details-fields">
+                            <div class="right-field right-field-3">
+                                <label class="right-label" for="name">Name *</label>
+                                <input class="right-input" type="text" id="name" name="name" placeholder="Mode" required>
+                            </div>
+
+                            <div class="right-field right-field-4">
+                                <label class="right-label" for="email">Email address *</label>
+                                <input class="right-input" type="email" id="email" name="email" placeholder="email@gmail.com" required>
+                            </div>
+
+                            <div class="right-field right-field-5">
+                                <label class="right-label" for="mobile">Mobile number *</label>
+                                <input class="right-input" type="mobile" id="mobile" name="mobile" placeholder=" 12345678" required>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="reserve-button">
+                       <a href="" class="reserve-button-1" aria-label="Make a reservation at Kuro"><span>Make a reservation</span></a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="bigfoto" aria-label="Our space">
+        <div class="bigfoto-container">
+            <img  class="bigfoto-content" src="./assets/img/EspacioContact.webp" alt="Interior of the Kuro dining room">
+        </div>
+    </section>
+
+    <section class="commitment">
+        <div class="commitment-container">
+            <div class="commitment-title">Our commitment</div>
+            <div class="commitment-text-up">At kuro, we are deeply committed to delivering an extraordinary dining experience defined by absolute perfection, rare artisanal ingredients, and flawless hospitality tailored exclusively to each and every distinguished guest who walks through our doors.</div>
+            <div class="commitment-text-down">
+                <div class="commitment-text-down-1">Every reservation is treated as an exclusive invitation, guaranteeing an intimate, seamless, and unforgettable journey for every distinguished guest.</div>
+                <img  class="commitment-text-down-2" src="./assets/img/commitment.webp" alt="Carefully plated dish prepared for a guest">
+            </div>
+        </div>
+    </section>
+
+
+    <section class="contact">
+        <div class="contact-container">
+            <div class="contact-form-panel">
+    
+                <div class="contact-form-heading">
+                    <h3>Contact us</h3>
+                    <p>Book your experience </p>
+                </div>
+            
+                <form class="contact-form" action="mailto:hello@kuro.studio?subject=Project%20inquiry" method="post" enctype="text/plain" >
+                    <div class="form-field form-field-1">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" autocomplete="name" placeholder="Pepito" required>
+                    </div>
+                    <div class="form-field form-field-2">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="Email@gmail.com" required>
+                    </div>
+                    <div class="form-field form-field-3">
+                        <label for="number">Mobile number *</label>
+                        <input type="text" id="number" name="number" placeholder="+34 212 12 34 12" required>
+                    </div>
+                    <div class="form-field form-field-4">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Send a message" required></textarea>
+                    </div>
+                    <button class="btn-gold contact-btn" type="submit" aria-label="Send message to Kuro">
+                        Send message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </section>
+
+
+
+     <footer class="footer">
+        <div class="container footer-container">
+            <img class="footer-logo" src="./assets/img/logoblanco.webp" alt="Kuro Logo">
+
+            <div class="footer-socials">
+                <div class="footer-socials-title">Socials</div>
+                <div class="footer-links-1">
+                    <p>@kuro</p>
+                    <div class="social1-foto"></div>
+                </div>
+                <div class="footer-links-2">
+                    <p>kuro</p>
+                    <div class="social2-foto"></div>
+                </div>
+                <div class="footer-links-3">
+                    <p>+34 182 12 17 37</p>
+                    <div class="social3-foto"></div>
+                </div>
+
+            </div>
+
+            <div class="footer-links">
+                <h1 class="footer-links-title">Links</h1>
+                <ul class="footer-links-list" aria-label="Footer links">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./team.html">Team</a></li>
+                    <li><a href="./menu.html">Menu</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                
+                
+
+
+            </div>
+
+            <div class="footer-location">
+                <h1 class="footer-location-title">Location</h1>
+                <p class="footer-location-info">Calle Jardines del Cristal, 42, 28014 Madrid, España</p>
+
+            </div>
+
+
+
+        </div>
+    </footer>
+    
+</body>
+</html>

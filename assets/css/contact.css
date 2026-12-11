@@ -1,0 +1,471 @@
+.reserve {
+    .reserve-container {
+        
+        margin-left: clamp(2.5rem, -0.16rem + 10.133vw, 12rem); /* fluid side margin: 2.5rem on mobile, 12rem on large screens */
+        margin-right: clamp(2.5rem, -0.16rem + 10.133vw, 12rem);
+        
+        display: flex; /* left and right columns side by side */
+        flex-flow: row wrap; /* columns wrap onto a new line when space runs out */
+        justify-content: center;
+
+        font-family: "KyivType Sans", sans-serif;
+
+        .reserve-left {
+
+            padding-top: 1rem;
+            margin-bottom: 4rem;
+            margin-right: 18rem; /* gap between the left and right columns */
+
+
+            .left-title {
+                font-size: 5rem;
+                font-weight: 300;
+                max-width: 6ch; /* forces the title to break into several lines */
+                color: var(--white);
+                line-height: 1;
+                margin-bottom: 1rem;
+            }
+
+            .left-subtitle {
+                font-size: 1.6rem;
+                font-weight: 100;
+                color: var(--orange);
+                line-height: .9;
+                margin-bottom: 3rem;
+            }
+
+            .left-foto {
+                width: 100%; /* photo scales with its container */
+                height: auto; /* keeps the original aspect ratio */
+                max-width: 32rem;
+                max-height: 32rem;
+                border-bottom: 1px solid var(--orange); /* orange line under the photo */
+                padding-bottom: 3rem;
+
+                transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(101%); /* slight zoom on hover */
+                
+                }
+            }
+
+        }
+
+        .reserve-right {
+
+            .right-form {
+
+
+                .right-visit {
+
+                    margin-bottom: 1.5rem;
+
+                    .right-visit-title {
+                        border-bottom: 1px solid var(--orange); /* divider line under the title */
+                        padding-bottom: 1.4rem;
+                        font-size: 2.3rem;
+                        margin-bottom: 1rem;
+                    }
+
+                    .right-visit-fields {
+
+                        color: var(--orange);
+                        font-size: clamp(1rem, 0.916rem + 0.32vw, 1.3rem); /* fluid label size */
+
+                        
+
+
+                        input {
+
+                            margin-left: clamp(0rem, -0.56rem + 2.133vw, 2rem); /* gap between label and input, 0 on mobile */
+                            margin-top: clamp(0.5rem, 0.64rem + -0.533vw, 0rem);
+                            margin-bottom: .5rem;   
+
+                            padding: .6rem 2rem;                        
+                            background-color: rgba(255, 255, 255, .05); /* subtle transparent background */
+                            border: 1px solid rgba(255, 255, 255, .1);      
+                            color: var(--white);                            
+                            font-size: 1.2rem;                             
+
+                            transition: border-color .3s ease-in-out; /* smooth border colour change */
+
+
+                            &:focus {                                      
+                                outline: none; /* removes the default browser outline */
+                                border-color: var(--orange); /* orange border when the field is active */
+                            }
+                        }
+                        
+
+                        .right-field {
+
+                            &.right-field-2 {
+                                margin-bottom: .6rem;
+              
+                            }
+
+                        }
+
+
+
+
+                    }
+
+                }
+
+
+                .right-details {
+
+                    .right-details-title {
+                        border-bottom: 1px solid var(--orange); /* divider line under the title */
+                        padding-bottom: 1rem;
+                        font-size: 2rem;
+                        margin-bottom: 1.4rem;
+                    }
+
+                    .right-details-fields {
+
+                        color: var(--orange);
+                        font-size: clamp(1rem, 0.916rem + 0.32vw, 1.3rem); /* fluid label size */
+
+
+                        input {
+
+                            margin-left: clamp(0rem, -0.56rem + 2.133vw, 2rem); /* gap between label and input, 0 on mobile */
+                            margin-top: clamp(0.5rem, 0.64rem + -0.533vw, 0rem);
+                            margin-bottom: .5rem;   
+
+                            padding: .6rem 2rem;                        
+                            background-color: rgba(255, 255, 255, .05); /* subtle transparent background */
+                            border: 1px solid rgba(255, 255, 255, .1);      
+                            color: var(--white);                            
+                            font-size: 1.2rem;                             
+
+                            transition: border-color .3s ease-in-out; /* smooth border colour change */
+
+
+                            &:focus {                                      
+                                outline: none; /* removes the default browser outline */
+                                border-color: var(--orange); /* orange border when the field is active */
+                            }
+                        }
+
+                        .right-field {
+
+                            &.right-field-3 {
+
+                            }
+
+                            &.right-field-4 {
+
+                            }
+
+                            &.right-field-5 {
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+                .reserve-button {
+
+                    margin-top: 3rem;
+                }
+
+                .reserve-button  a {
+                    
+                    border: 1px solid var(--orange);
+        
+                    padding: .8rem 1.2rem;
+                    text-align: center;
+                    font-size: clamp(0.9rem, 0.788rem + 0.427vw, 1.3rem); /* fluid button text size */
+                    color: var(--orange);
+
+
+                    text-decoration: none; /* removes the link underline */
+                    font-weight: 300;
+
+                    transition: background-color .3s ease-in-out,
+                        color .3s ease-in-out; /* smooth colour change on hover */
+
+                    &:hover,
+                    &:focus-visible {
+                        background-color: var(--orange); /* button fills with orange on hover */
+                        color: var(--dark);
+                            
+                    }
+
+
+
+
+                }
+
+            }
+
+        }
+
+
+        @media ( max-width: 1838px ) { /* medium and small screens */
+
+
+            justify-content: none;
+
+            .reserve-left {
+                margin-right: clamp(0rem, -5.331rem + 20.31vw, 18rem); /* column gap shrinks with the screen */
+            
+            }
+
+
+
+            
+        }
+    }
+}
+
+
+
+
+
+
+.bigfoto {
+
+    .bigfoto-container {
+        margin-left: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem); /* fluid side margin */
+        margin-right: clamp(2.5rem, 1.94rem + 2.133vw, 4.5rem);
+
+        display: flex; /* centers the big photo */
+        justify-content: center;
+        align-items: center;
+        
+
+        .bigfoto-content {
+
+            min-width: 20rem; /* the photo never gets narrower than this */
+
+            transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+            &:hover,
+            &:focus-visible {
+
+                transform: scale(101%); /* slight zoom on hover */
+                
+            }
+        }
+
+    }
+}
+
+.commitment {
+
+    .commitment-container {
+
+        margin-top: 2rem;
+
+
+        display: flex;
+        flex-flow: column nowrap; /* elements stacked vertically */
+        align-items: stretch;                  
+        font-family: "KyivType Sans", sans-serif;
+
+        max-width: 85rem; /* maximum width of the section */
+        margin-left: auto; /* centers the container */
+        margin-right: auto;                   
+
+
+        color: var(--orange);
+        gap: 1.4rem; /* space between the elements */
+
+
+        .commitment-title {
+            font-size: clamp(2.5rem, 1.996rem + 1.92vw, 4.3rem); /* fluid title size */
+            font-weight: 200;
+            align-self: flex-start;
+            padding-bottom: 1rem;
+            max-width: 32ch;
+        }
+
+        .commitment-text-up {
+            font-size: clamp(1.3rem, 1.104rem + 0.747vw, 2rem); /* fluid text size */
+            font-weight: 300;
+            padding-bottom: .8rem;
+            line-height: 1;
+        }
+
+        .commitment-text-down {
+            display: flex; /* text and photo side by side */
+            flex-flow: row wrap; /* photo drops below the text on small screens */
+            align-items: center;
+            gap: 3rem;                          
+
+            .commitment-text-down-1 {
+                font-size: clamp(1.3rem, 1.104rem + 0.747vw, 2rem);
+                font-weight: 300;
+                flex: 1 1 28rem; /* grows and shrinks, ideal width 28rem */
+                line-height: 1;
+                padding-right: 3rem;
+                padding-bottom: 2rem;
+
+            }
+
+            .commitment-text-down-2 {
+                flex: 1 1 28rem; /* same ideal width as the text */
+                object-fit: cover; /* fills its box without distortion */
+                object-position: center;  
+                width: 100%;        
+                height: auto;       
+                transition: transform .3s ease-in-out; /* smooth zoom animation */
+
+                &:hover,
+                &:focus-visible {
+
+                    transform: scale(101%); /* slight zoom on hover */
+                
+                }
+            }
+        }
+
+    }
+}
+
+.contact {
+
+    .contact-container {
+
+        margin-left: clamp(0.5rem, -0.55rem + 4vw, 4.25rem); /* fluid side margin */
+        margin-right: clamp(0.5rem, -0.55rem + 4vw, 4.25rem);    
+
+
+        .contact-form-panel {
+
+            display: flex;
+            flex-flow: column nowrap; /* heading above the form */
+            justify-content: center;
+            align-items: center; /* centers everything horizontally */
+            gap: clamp(3rem, 2.5rem + 2vw, 5rem); /* fluid space between heading and form */
+
+
+            .contact-form-heading {
+                font-family: "KyivType Sans", sans-serif;
+                text-align: center;                                     
+                color: var(--white);                                    
+
+                h3 {
+                    font-size: clamp(4rem, 3.44rem + 2.133vw, 6rem); /* fluid title size */
+                    font-weight: 300;
+                    line-height: 1;                                     
+                    margin-bottom: 1.5rem;                              
+                }
+
+                p {
+                    font-size: clamp(1.4rem, 1.3rem + 0.4vw, 1.8rem);   
+                    font-weight: 200;
+                }
+
+            }
+
+
+            .contact-form {
+                display: grid; /* form fields laid out in a grid */
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* two equal columns */
+                gap: 2.5rem;                                       
+                width: 100%;                                           
+                max-width: 74rem; /* maximum width of the form */
+
+                border: 1px solid var(--gold); /* gold frame around the form */
+                background-color: #080808;             
+
+                padding: clamp(2rem, 1rem + 4vw, 5rem); /* fluid inner space */
+
+
+                .form-field {
+                    
+                    display: flex;                                      
+                    flex-flow: column nowrap; /* label above its input */
+                    gap: 1rem;                                         
+
+
+                    label {
+                        color: var(--gold);
+                        font-size: 1rem;                              
+                        text-transform: uppercase; /* labels in capital letters */
+                        letter-spacing: .1em;                          
+                    }
+
+                    input,
+                    textarea {
+                        width: 100%; /* fields fill their column */
+                        padding: 1.2rem 1.4rem;                        
+                        background-color: rgba(255, 255, 255, .05); /* subtle transparent background */
+                        border: 1px solid rgba(255, 255, 255, .1);     
+                        color: var(--white);                           
+                        font-size: 1.4rem;                             
+
+                        transition: border-color .3s ease-in-out; /* smooth border colour change */
+
+                        &::placeholder {                               
+                            color: var(--gold); /* placeholder text colour */
+                            font-size: clamp(1rem, 0.991rem + 0.341vw, 1.4rem);
+                        }
+
+                        &:focus {                                      
+                            outline: none; /* removes the default browser outline */
+                            border-color: var(--gold); /* gold border when the field is active */
+                        }
+                    }
+
+                    &.form-field-3,
+                    &.form-field-4 {
+                        grid-column: 1 / -1; /* mobile number and message take the full width */
+                    }
+
+                    &.form-field-4 {
+
+                        textarea {
+                            min-height: 12rem; /* minimum height of the message box */
+                            resize: none; /* the user cannot resize the box */
+                        }
+                    }
+
+                }
+
+
+                .contact-btn {
+
+
+                    justify-self: start; /* button aligned to the left */
+                    width: clamp(7rem, 3.36rem + 13.867vw, 20rem); /* fluid button width */
+                    border-radius: 0; 
+                    padding-block: clamp(1rem, 0.991rem + 0.341vw, 1.4rem);
+                    background-color: var(--dark);                     
+                    font-size: clamp(0.8rem, 0.793rem + 0.256vw, 1.1rem);                               
+                    text-transform: uppercase;                         
+                    letter-spacing: .15em;                           
+                    cursor: pointer; /* hand cursor on hover */
+                    
+                    transition: background-color .3s ease-in-out,
+                                color .3s ease-in-out; /* smooth colour change on hover */
+
+                    &:hover,
+                    &:focus-visible {                                   
+                        background-color: var(--gold); /* button fills with gold on hover */
+                        color: var(--dark);
+                    }
+                }
+
+
+                @media (max-width: 680px) { /* mobile */
+
+                    grid-template-columns: minmax(0, 1fr); /* form changes to a single column */
+
+                }
+
+            }
+        }
+    }
+}
